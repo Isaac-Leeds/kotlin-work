@@ -21,7 +21,7 @@ class MedianTest : FreeSpec({
         median(listOf(5f)) shouldBe (5f plusOrMinus 0.000001f)
     }
 
-    "Median is the midpoint between two numbers entered"{
+    "Median is the midpoint of the two middle numbers when an even number of numbers are entered"{
         median(listOf(2f,9f)) shouldBe (5.5f plusOrMinus 0.000001f)
     }
 
@@ -29,7 +29,7 @@ class MedianTest : FreeSpec({
         median(listOf(1f,175f,4000f)) shouldBe (175f plusOrMinus 0.000001f)
     }
 
-    "Median is the midpoint of the two middle numbers when an even number of numbers are entered"{
-        median(listOf(1f, 210f, 420f, 2000f)) shouldBe (315f plusOrMinus 0.000001f)
+    "Median works the same on a sorted and unsorted list"{
+        median(listOf(1f, 210f, 420f, 2000f)) shouldBe median(listOf(2000f, 1f, 420f, 210f)) plusOrMinus 0.000001f
     }
 })
